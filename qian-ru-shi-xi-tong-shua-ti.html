@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="嵌入式系统（RT-Thread）期末刷题：100 道纯选择题，含答案解析与错题本，打开即刷。">
+<link rel="icon" href="data:,">
+<title>嵌入式系统刷题 · 100 题含解析</title>
+<style>
+:root{
+  --navy:#12314e; --teal:#0f766e; --teal-dark:#0b5a54;
+  --bg:#eef3f6; --card:#ffffff; --card-soft:#fbfdff;
+  --text:#1f2937; --heading:#16283c; --muted:#64748b;
+  --line:#dbe4ee; --chip:#eef6f5; --letter-bg:#e8eff6;
+  --good:#15803d; --good-bg:#e8f7ee;
+  --bad:#dc2626; --bad-bg:#fdecec;
+  --warn-bg:#fdf6ec; --warn-line:#d97706; --warn-text:#9a3412;
+  --shadow:0 10px 30px rgba(18,49,78,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#9fc6e8; --teal:#2dd4bf; --teal-dark:#14b8a6;
+    --bg:#0c141c; --card:#15222e; --card-soft:#182836;
+    --text:#e5edf4; --heading:#f2f7fb; --muted:#94a9bc;
+    --line:#2a3d4f; --chip:#123a37; --letter-bg:#22384c;
+    --good:#4ade80; --good-bg:#123324;
+    --bad:#f87171; --bad-bg:#3a1a1a;
+    --warn-bg:#33270f; --warn-line:#f59e0b; --warn-text:#fbbf24;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  line-height:1.55}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* ---------- home ---------- */
+.hero{background:linear-gradient(135deg,#0e2a44 0%,#12314e 45%,#0f766e 130%);
+  color:#fff;border-radius:20px;padding:26px 24px 22px;box-shadow:var(--shadow)}
+.hero .kicker{margin:0 0 8px;font-size:12.5px;letter-spacing:.14em;color:#8fd8cd;font-weight:700}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,5.4vw,32px);line-height:1.25;font-weight:800}
+.hero p{margin:0;font-size:14px;line-height:1.7;color:rgba(255,255,255,.86);max-width:34em}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .facts span{font-size:12.5px;font-weight:600;color:#dff3ef;
+  border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:4px 12px}
+.stats{display:flex;gap:10px;margin:14px 0 4px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:14px 8px 12px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:24px;line-height:1.15;color:var(--navy);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+.modes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media (min-width:680px){.modes{grid-template-columns:1fr 1fr}}
+.mode{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;
+  cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .1s}
+.mode:hover{border-color:var(--teal)}
+.mode:active{transform:scale(.99)}
+.mode .ic{flex:none;width:46px;height:46px;display:flex;align-items:center;justify-content:center;
+  background:var(--chip);color:var(--teal);border-radius:13px;font-size:19px;font-weight:800}
+.mode.wrong-mode .ic{background:var(--bad-bg);color:var(--bad)}
+.mode h3{margin:0 0 2px;font-size:16.5px;color:var(--heading)}
+.mode p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+.mode .n{margin-left:auto;flex:none;text-align:right;font-weight:800;color:var(--teal);
+  font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mode .n small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.reset{width:100%;min-height:48px;padding:13px;margin-top:14px;border:1.5px dashed var(--line);
+  background:transparent;border-radius:14px;color:var(--muted);font-size:14px;cursor:pointer}
+.reset.armed{border-color:var(--bad);color:var(--bad);border-style:solid;font-weight:700}
+.hint{text-align:center;color:var(--muted);font-size:12.5px;margin:14px 0 0;line-height:1.7}
+
+/* ---------- quiz ---------- */
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.back{flex:none;min-height:40px;border:1px solid var(--line);background:var(--card);
+  border-radius:11px;padding:8px 14px;cursor:pointer;color:var(--navy);font-weight:600}
+.progress{flex:1;height:9px;background:var(--letter-bg);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s ease}
+.ptext{flex:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mode-name{font-size:13px;color:var(--muted);margin:0 2px 10px}
+.mode-name b{color:var(--heading)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:22px 20px;box-shadow:var(--shadow)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{background:var(--chip);color:var(--teal);font-size:12px;font-weight:700;
+  padding:3px 11px;border-radius:99px}
+.tag.type{background:var(--letter-bg);color:var(--navy)}
+.qtext{font-size:18px;line-height:1.7;font-weight:650;color:var(--heading);
+  margin:0 0 18px;white-space:pre-wrap;word-break:break-word}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:54px;text-align:left;
+  background:var(--card-soft);border:1.5px solid var(--line);border-radius:14px;
+  padding:14px;margin:9px 0;font-size:15.5px;line-height:1.6;cursor:pointer;
+  transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt .letter{flex:none;width:27px;height:27px;border-radius:50%;background:var(--letter-bg);
+  color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;
+  font-size:13px;margin-top:1px}
+.opt .mark{margin-left:auto;flex:none;font-weight:800}
+.opt.correct{background:var(--good-bg);border-color:var(--good)}
+.opt.correct .letter{background:var(--good);color:#fff}
+.opt.correct .mark{color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.wrong .letter{background:var(--bad);color:#fff}
+.opt.wrong .mark{color:var(--bad)}
+.opt:disabled{cursor:default}
+.explain{display:none;margin-top:16px;background:var(--warn-bg);
+  border-left:5px solid var(--warn-line);border-radius:0 12px 12px 0;
+  padding:13px 15px;font-size:14.5px;line-height:1.7}
+.explain.show{display:block}
+.explain b{color:var(--warn-text)}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav button{flex:1;min-height:52px;padding:14px;border-radius:14px;font-size:15px;
+  cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--navy);font-weight:600}
+.nav .next{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff;font-weight:750}
+@media (prefers-color-scheme: dark){.nav .next{color:#06231f}}
+.nav button:disabled{opacity:.38;cursor:default}
+.shake{animation:shake .32s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion: reduce){
+  .shake{animation:none}.progress i{transition:none}.mode:active{transform:none}
+}
+
+/* ---------- finish / toast ---------- */
+.done{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:30px 22px;box-shadow:var(--shadow)}
+.done .score{text-align:center}
+.done .pct{font-size:52px;font-weight:850;line-height:1.1;color:var(--teal);margin:0;font-variant-numeric:tabular-nums}
+.done h2{color:var(--heading);margin:6px 0 4px;font-size:20px}
+.done .sub{color:var(--muted);margin:0 0 8px;font-size:14px}
+.wrongitem{border-top:1px solid var(--line);padding:12px 2px;font-size:14px;line-height:1.65;text-align:left}
+.wrongitem .cat{color:var(--bad);font-weight:750}
+.wrongitem .ans{color:var(--good);font-weight:650}
+.wrongitem .why{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);max-width:min(92vw,480px);background:#16283c;color:#fff;
+  font-size:14px;line-height:1.55;padding:12px 18px;border-radius:13px;box-shadow:0 14px 34px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const QUESTIONS = [
+ {
+  "id": "yk1",
+  "cat": "样卷填空",
+  "type": "single",
+  "q": "线程调用 rt_thread_mdelay(100) 后，状态从运行态变为 ___，英文宏名 ___。",
+  "options": [
+   "挂起（阻塞）态 / RT_THREAD_SUSPEND",
+   "就绪态 / RT_THREAD_READY",
+   "关闭态 / RT_THREAD_CLOSE",
+   "初始态 / RT_THREAD_INIT"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：mdelay 主动延时即挂起自己，考试按教材写 RT_THREAD_SUSPEND，别套新版细分宏。"
+ },
+ {
+  "id": "yk2",
+  "cat": "样卷填空",
+  "type": "single",
+  "q": "防优先级翻转、共享串口缓冲区，最适合 ___，英文名 ___。",
+  "options": [
+   "互斥量（互斥锁） / Mutex",
+   "二值信号量 / Semaphore",
+   "事件集 / Event",
+   "消息队列 / Message Queue"
+  ],
+  "answer": 0,
+  "explain": "易错点：只有互斥量带优先级继承且有所有者，能防优先级翻转，二值信号量只做同步通知。"
+ },
+ {
+  "id": "yk3",
+  "cat": "样卷填空",
+  "type": "single",
+  "q": "传不定长度传感器数据包，最合适 ___，英文名 ___。",
+  "options": [
+   "消息队列 / Message Queue",
+   "邮箱 / Mailbox",
+   "信号量 / Semaphore",
+   "事件集 / Event"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：变长整块数据拷贝走消息队列，邮箱一封固定 4 字节只传指针。"
+ },
+ {
+  "id": "yk4",
+  "cat": "样卷填空",
+  "type": "single",
+  "q": "启动流程顺序：先 ___，再 ___，随后 ___ 和 ___，最后 ___（按序填入函数名）。",
+  "options": [
+   "rt_hw_board_init → rt_system_scheduler_init → rt_application_init 和 rt_thread_idle_init → rt_system_scheduler_start",
+   "rt_system_scheduler_init → rt_hw_board_init → rt_application_init 和 rt_thread_idle_init → rt_system_scheduler_start",
+   "rt_hw_board_init → rt_application_init → rt_system_scheduler_init 和 rt_thread_idle_init → rt_system_scheduler_start",
+   "rt_hw_board_init → rt_system_scheduler_init → rt_system_scheduler_start → rt_application_init 和 rt_thread_idle_init"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：板级初始化最先、调度器启动最后，应用与空闲线程初始化都在启动之前。"
+ },
+ {
+  "id": "yk5",
+  "cat": "样卷填空",
+  "type": "single",
+  "q": "互斥锁相较二值信号量，能解决 ___ 问题。",
+  "options": [
+   "优先级翻转",
+   "优先级继承",
+   "内存碎片",
+   "中断嵌套"
+  ],
+  "answer": 0,
+  "explain": "易错点：优先级继承是解决手段，优先级翻转才是被解决的问题，别把二者对调。"
+ },
+ {
+  "id": "yk6",
+  "cat": "样卷填空",
+  "type": "single",
+  "q": "邮箱每封邮件固定 ___ 字节（一个指针）；消息队列可传输 ___。",
+  "options": [
+   "4；不定长（单次1~msg_size字节）或较大块数据拷贝",
+   "8；固定 4 字节数据拷贝",
+   "4；仅传一个指针且不做数据拷贝",
+   "65535；不定长数据拷贝"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：邮箱一封固定 4 字节即一个指针，消息队列按 msg_size 上限拷贝变长数据。"
+ },
+ {
+  "id": "yk7",
+  "cat": "样卷填空",
+  "type": "single",
+  "q": "消息队列遵循 ___ 原则，英文缩写 ___。",
+  "options": [
+   "先进先出 / FIFO",
+   "后进先出 / LIFO",
+   "先进后出 / FIFO",
+   "按优先级抢占 / PRIO"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：消息队列是 FIFO，FIFO 与后进先出、先进后出矛盾，别只认缩写不看含义。"
+ },
+ {
+  "id": "yk8",
+  "cat": "样卷填空",
+  "type": "single",
+  "q": "小内存块高效分配、减少碎片的机制叫 ___ 算法。",
+  "options": [
+   "内存池（静态内存池）",
+   "SLAB 算法",
+   "动态堆分配算法",
+   "页表管理算法"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：配合 rt_mp_alloc 考的就是内存池，固定块分配从根上避免碎片。"
+ },
+ {
+  "id": "yk9",
+  "cat": "样卷填空",
+  "type": "single",
+  "q": "rt_sem_take() 超时设 RT_WAITING_NO（0），线程会 ___ 立即返回；取不到返回错误码 ___。",
+  "options": [
+   "不等待（不挂起）；-RT_ETIMEOUT",
+   "挂起等待；-RT_ETIMEOUT",
+   "不等待（不挂起）；RT_EOK",
+   "永久等待；-RT_ETIMEOUT"
+  ],
+  "answer": 0,
+  "explain": "易错点：RT_WAITING_NO 是不等待，失败返回负值错误码 -RT_ETIMEOUT 而非 RT_EOK。"
+ },
+ {
+  "id": "yk10",
+  "cat": "样卷填空",
+  "type": "single",
+  "q": "rt_mp_alloc() 无可用块且指定非零等待时，系统将当前线程 ___，加入该内存池的 ___。",
+  "options": [
+   "挂起；等待队列",
+   "挂起；就绪队列",
+   "不等待直接返回 RT_NULL；等待队列",
+   "挂起；定时器队列"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：非零等待才会挂起并排进该内存池的等待队列，有块释放时再唤醒。"
+ },
+ {
+  "id": "yk11",
+  "cat": "样卷单选",
+  "type": "single",
+  "q": "架构三层（底层到高层）：",
+  "options": [
+   "内核层、IoT 框架层、组件与服务层",
+   "硬件驱动层、内核层、组件与服务层",
+   "内核层、组件与服务层、IoT 框架层",
+   "组件与服务层、内核层、IoT 框架层"
+  ],
+  "answer": 2,
+  "explain": "记忆钩子：样卷按内核层→组件与服务层→IoT 框架层选 C，官方现行第三层称软件包层。官方现行说法第三层为软件包层，样卷选项写作IoT框架层。"
+ },
+ {
+  "id": "yk12",
+  "cat": "样卷单选",
+  "type": "single",
+  "q": "内核对象管理系统核心：",
+  "options": [
+   "rt_object_init 对象初始化函数",
+   "rt_object_container 内核对象容器",
+   "rt_object_list 内核对象链表",
+   "rt_thread_priority_table 线程优先级表"
+  ],
+  "answer": 1,
+  "explain": "记忆钩子：所有内核对象统一挂在 rt_object_container 容器中管理，别与初始化函数混为一谈。"
+ },
+ {
+  "id": "yk13",
+  "cat": "样卷单选",
+  "type": "single",
+  "q": "调度策略/最大优先级数/同级方式：",
+  "options": [
+   "基于优先级的全抢占式；256 个；时间片轮转",
+   "基于优先级的全抢占式；32 个；时间片轮转",
+   "基于时间片的轮转式；256 个；先来先服务",
+   "基于优先级的非抢占式；256 个；时间片轮转"
+  ],
+  "answer": 0,
+  "explain": "易错点：RT-Thread 是 256 级全抢占式，同优先级才用时间片轮转，不是非抢占。"
+ },
+ {
+  "id": "yk14",
+  "cat": "样卷单选",
+  "type": "single",
+  "q": "rt_thread_startup() 后状态变化：",
+  "options": [
+   "初始 → 运行",
+   "挂起 → 就绪",
+   "就绪 → 运行",
+   "初始 → 就绪"
+  ],
+  "answer": 3,
+  "explain": "易错点：startup 只把初始态线程放进就绪队列，进入运行态由调度器决定。"
+ },
+ {
+  "id": "yk15",
+  "cat": "样卷单选",
+  "type": "single",
+  "q": "最小时间单位及默认值：",
+  "options": [
+   "时钟节拍 Tick；1 ms",
+   "时钟节拍 Tick；10 ms",
+   "系统定时器 Timer；1 ms",
+   "时钟节拍 Tick；100 ms"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：RT_TICK_PER_SECOND 默认 1000，故最小时间单位 Tick 为 1 ms。"
+ },
+ {
+  "id": "yk16",
+  "cat": "样卷单选",
+  "type": "single",
+  "q": "信号量初始值范围 0 至：",
+  "options": [
+   "255",
+   "65535",
+   "1024",
+   "4294967295"
+  ],
+  "answer": 1,
+  "explain": "记忆钩子：信号量初值是 16 位无符号范围 0~65535，别记成 8 位 255 或 32 位上限。"
+ },
+ {
+  "id": "yk17",
+  "cat": "样卷单选",
+  "type": "single",
+  "q": "互斥量具有的状态数：",
+  "options": [
+   "2 种",
+   "3 种",
+   "1 种",
+   "4 种"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：互斥量只有锁定/未锁定 2 种状态，优先级继承不改变状态数量。"
+ },
+ {
+  "id": "yk18",
+  "cat": "样卷单选",
+  "type": "single",
+  "q": "事件集能满足：",
+  "options": [
+   "一对一（逻辑与）；一对一（逻辑或）",
+   "一对多（逻辑与）；多对多（逻辑或）",
+   "多对一（逻辑或）；多对一（逻辑与）",
+   "一对多（逻辑或）；多对多（逻辑与）"
+  ],
+  "answer": 3,
+  "explain": "记忆钩子：逻辑或对应一对多、逻辑与对应多对多，别把两个逻辑运算的对应关系调换。"
+ },
+ {
+  "id": "yk19",
+  "cat": "样卷单选",
+  "type": "single",
+  "q": "三种线程间通信方式：",
+  "options": [
+   "信号量、互斥量、事件集",
+   "邮箱、消息队列、事件集",
+   "邮箱、消息队列、信号",
+   "信号量、邮箱、消息队列"
+  ],
+  "answer": 2,
+  "explain": "易错点：通信是邮箱、消息队列、信号，信号量/互斥量/事件集属于同步机制，信号≠信号量。"
+ },
+ {
+  "id": "yk20",
+  "cat": "样卷单选",
+  "type": "single",
+  "q": "课程使用的 IDE：",
+  "options": [
+   "RT-Thread Studio",
+   "Keil MDK",
+   "IAR EWARM",
+   "Visual Studio Code"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：课程配套 IDE 为 RT-Thread Studio。"
+ },
+ {
+  "id": "yk21",
+  "cat": "样卷判断",
+  "type": "judge",
+  "q": "Apache 2.0 许可证，可闭源商用。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "Apache 2.0 允许闭源商用，只需保留版权和许可声明。"
+ },
+ {
+  "id": "yk22",
+  "cat": "样卷判断",
+  "type": "judge",
+  "q": "可移植到多种主流架构微控制器。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "可移植到多种主流架构微控制器正是 RT-Thread 的定位特点。"
+ },
+ {
+  "id": "yk23",
+  "cat": "样卷判断",
+  "type": "judge",
+  "q": "分 Huge/Middle/Small 三个版本。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "版本应分标准版、Nano、Smart，没有 Huge/Middle/Small 三分法。"
+ },
+ {
+  "id": "yk24",
+  "cat": "样卷判断",
+  "type": "judge",
+  "q": "LVGL 属于应用层服务。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "LVGL 图形库位于应用层服务，不属于内核组件。"
+ },
+ {
+  "id": "yk25",
+  "cat": "样卷判断",
+  "type": "judge",
+  "q": "静态线程 TCB 和栈由内核堆分配、动态线程由用户预先分配。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "正好说反：静态线程的 TCB 和栈由用户预先提供，动态线程才由内核从堆分配。"
+ },
+ {
+  "id": "yk26",
+  "cat": "样卷判断",
+  "type": "judge",
+  "q": "消息队列每个消息大小不固定。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "样卷口径：创建时msg_size预先指定每条消息最大固定长度、槽位统一切分，所以判错误；单次发送长度可在1~msg_size间变化。"
+ },
+ {
+  "id": "yk27",
+  "cat": "样卷判断",
+  "type": "judge",
+  "q": "rt_tick_get() 获取自线程创建以来的 Tick 总数。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "rt_tick_get() 返回自系统启动以来的 Tick 总数，与线程创建时刻无关。"
+ },
+ {
+  "id": "yk28",
+  "cat": "样卷判断",
+  "type": "judge",
+  "q": "互斥量主要用于线程间通信。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "互斥量主要用于线程间同步/互斥，通信要靠邮箱、消息队列或信号。"
+ },
+ {
+  "id": "yk29",
+  "cat": "样卷判断",
+  "type": "judge",
+  "q": "SLAB 最多 72 种 zone、最大分配 64K。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "zone 最多 72 种没错，但 SLAB 最大分配为 16K 而非 64K。"
+ },
+ {
+  "id": "yk30",
+  "cat": "样卷判断",
+  "type": "judge",
+  "q": "用 GPIO 必须先 rt_device_find() 找设备。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "Pin 设备直接用 rt_pin_* 系列函数访问，无需先 rt_device_find() 查找。"
+ },
+ {
+  "id": "yk31",
+  "cat": "样卷简答",
+  "type": "single",
+  "q": "简述互斥量与二值信号量的区别、优先级翻转的产生原因以及解决办法。",
+  "options": [
+   "互斥量有所有者（谁加锁谁解锁、不可在中断里用、带优先级继承），二值信号量无所有者（任何线程/中断可释放、主要做同步通知、无优先级继承）；翻转是低优先级线程持锁、中优先级线程抢占它，导致等锁的高优先级线程被间接阻塞；解决是等锁时临时把持锁的低优先级线程提升到高优先级（优先级继承），释放后恢复原优先级。",
+   "互斥量与二值信号量都无所有者且均可在中断中释放，都带优先级继承；翻转是高优先级线程持锁被低优先级线程抢占造成；解决办法是等锁期间关闭全局中断。",
+   "互斥量无所有者、二值信号量有所有者；翻转由高优先级线程持锁引起；解决是把等待锁的高优先级线程降到低优先级。",
+   "互斥量有所有者且带优先级继承，二值信号量无所有者；翻转是低优先级持锁、中优先级抢占导致高优先级被间接阻塞；解决办法是高优先级线程循环轮询等待锁释放。"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：互斥量三特征是有所有者、不能在中断用、优先级继承，翻转靠临时提升持锁低优先级线程解决。"
+ },
+ {
+  "id": "yk32",
+  "cat": "样卷简答",
+  "type": "single",
+  "q": "为什么 ISR 中不能调用带阻塞等待的 IPC 获取函数？中断里应如何安全处理？",
+  "options": [
+   "中断上下文没有可挂起的线程，阻塞会破坏中断响应、可能死锁或系统崩溃；中断里只做非阻塞操作——释放信号量 rt_sem_release()、发邮箱/消息队列（不等待）、置事件标志，把处理交给线程，耗时工作放线程里做。",
+   "中断上下文有专门给 ISR 用的挂起队列，阻塞等待只会多延迟一个时钟节拍；安全做法是在 ISR 内用 rt_sem_take(RT_WAITING_FOREVER) 等待线程处理完再退出。",
+   "中断里不能阻塞是因为 ISR 禁止访问全局变量；安全做法是只调用 rt_sem_release()，所有邮箱和消息队列发送都必须放到线程里完成。",
+   "中断里不允许调用任何 IPC 函数，包括 rt_sem_release()；安全做法是关中断后在线程中轮询外设状态。"
+  ],
+  "answer": 0,
+  "explain": "易错点：ISR 无线程可挂起，只能非阻塞释放/发送并把耗时处理交给线程，rt_sem_release() 是安全的。"
+ },
+ {
+  "id": "yk33",
+  "cat": "样卷简答",
+  "type": "single",
+  "q": "比较邮箱与消息队列在容量、开销和适用场景上的区别。",
+  "options": [
+   "邮箱一封固定 4 字节（传指针/小数据），只传指针、几乎无拷贝、开销低，适合传指针/通知/小数据；消息队列单条长度可变、上限为创建时 msg_size，要拷贝数据、开销大但数据独立安全，适合传变长数据包、传感器帧等整块数据。",
+   "邮箱单条长度可变、上限为 msg_size 且需拷贝整块数据，适合传感器帧；消息队列一封固定 4 字节只传指针、开销低，适合传通知。",
+   "邮箱一封固定 4 字节，消息队列单条长度可变、上限为 msg_size；两者都只传指针不拷贝数据，适用场景完全相同。",
+   "邮箱和消息队列单条都固定 4 字节，邮箱开销低适合通知，消息队列要拷贝数据适合变长数据包。"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：邮箱固定 4 字节零拷贝传指针，消息队列按 msg_size 上限拷贝变长数据，容量/开销/场景三者联动记。"
+ },
+ {
+  "id": "yk34",
+  "cat": "样卷简答",
+  "type": "single",
+  "q": "简述自动初始化机制（INIT_BOARD_EXPORT、INIT_APP_EXPORT 等）的原理与优势。",
+  "options": [
+   "用宏把初始化函数指针放进链接器特殊段（.rti_fn），按等级排序，系统启动时依次遍历调用；六级为 INIT_BOARD_EXPORT（板级，rt_hw_board_init 中由 rt_components_board_init() 调用，调度器启动前）→ INIT_PREV_EXPORT → INIT_DEVICE_EXPORT → INIT_COMPONENT_EXPORT → INIT_ENV_EXPORT → INIT_APP_EXPORT（后五级在初始化线程中由 rt_components_init() 调用）；优势是模块自注册、与主程序解耦，加模块不用改 main，初始化顺序自动保证。",
+   "用宏把初始化函数指针放进链接器特殊段（.rti_fn），启动时依次遍历调用；只有 INIT_BOARD_EXPORT 和 INIT_APP_EXPORT 两级，均需在 main 中手动调用；优势是模块自注册。",
+   "用宏把初始化函数放进 .rti_fn 段，按等级逆序调用，INIT_APP_EXPORT 最先在 rt_hw_board_init 中执行、INIT_BOARD_EXPORT 最后由 rt_components_init() 调用；优势是无需链接器支持。",
+   "用宏把初始化函数指针放进 .rti_fn 段，六级依次为 INIT_BOARD_EXPORT、INIT_PREV_EXPORT、INIT_DEVICE_EXPORT、INIT_COMPONENT_EXPORT、INIT_ENV_EXPORT、INIT_APP_EXPORT，启动时遍历调用；缺点是每加一个模块都必须修改 main。"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：.rti_fn 段按六级顺序自动遍历，板级在调度器启动前、其余五级由 rt_components_init() 调用，模块自注册不改 main。"
+ },
+ {
+  "id": "yk35-1",
+  "cat": "综合代码",
+  "type": "single",
+  "q": "综合题（感应水龙头）代码：红外触发开阀后，超时回调里关阀，把 PC13 引脚拉低 rt_pin_write(VALVE_PIN, ___);，空格处应填：",
+  "options": [
+   "PIN_LOW",
+   "PIN_HIGH",
+   "PIN_MODE_OUTPUT",
+   "PIN_IRQ_ENABLE"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：关阀低、开阀高，口诀第一句「关阀低」对应 PIN_LOW。"
+ },
+ {
+  "id": "yk35-2",
+  "cat": "综合代码",
+  "type": "single",
+  "q": "综合题（感应水龙头）代码：红外 PC13 上升沿中断回调中重新计时 5 秒，应调用 ___(water_timer); 重置单次软件定时器，空格处应填：",
+  "options": [
+   "rt_timer_start",
+   "rt_timer_stop",
+   "rt_timer_create",
+   "rt_timer_delete"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：口诀「重置 start」，重新计时用 rt_timer_start 而不是 stop。"
+ },
+ {
+  "id": "yk35-3",
+  "cat": "综合代码",
+  "type": "single",
+  "q": "综合题（感应水龙头）代码：初始化阀门控制引脚 PC13 为推挽输出 rt_pin_mode(VALVE_PIN, ___);，空格处应填：",
+  "options": [
+   "PIN_MODE_OUTPUT",
+   "PIN_MODE_INPUT_PULLDOWN",
+   "PIN_MODE_INPUT_PULLUP",
+   "PIN_IRQ_MODE_RISING"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：口诀「输出推挽」，控制阀门的引脚用 PIN_MODE_OUTPUT。"
+ },
+ {
+  "id": "yk35-4",
+  "cat": "综合代码",
+  "type": "single",
+  "q": "综合题（感应水龙头）代码：初始化红外感应输入引脚为下拉输入 rt_pin_mode(IR_PIN, ___);，空格处应填：",
+  "options": [
+   "PIN_MODE_INPUT_PULLDOWN",
+   "PIN_MODE_INPUT_PULLUP",
+   "PIN_MODE_OUTPUT",
+   "PIN_MODE_INPUT"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：口诀「下拉输入」，别把 PULLDOWN 写成 PULLUP 或省略上下拉。"
+ },
+ {
+  "id": "yk35-5",
+  "cat": "综合代码",
+  "type": "single",
+  "q": "综合题（感应水龙头）代码：给红外引脚绑定上升沿中断 rt_pin_attach_irq(IR_PIN, ___, irq_callback, RT_NULL);，空格处应填：",
+  "options": [
+   "PIN_IRQ_MODE_RISING",
+   "PIN_IRQ_MODE_FALLING",
+   "PIN_IRQ_MODE_RISING_FALLING",
+   "PIN_IRQ_MODE_HIGH_LEVEL"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：口诀「上升沿」，红外触发用 PIN_IRQ_MODE_RISING，别选下降沿或双边沿。"
+ },
+ {
+  "id": "yk35-6",
+  "cat": "综合代码",
+  "type": "single",
+  "q": "综合题（感应水龙头）代码：绑定中断后使能红外引脚中断 rt_pin_irq_enable(IR_PIN, ___);，空格处应填：",
+  "options": [
+   "PIN_IRQ_ENABLE",
+   "PIN_IRQ_DISABLE",
+   "PIN_LOW",
+   "PIN_MODE_OUTPUT"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：口诀「使能中断」，attach 之后必须 PIN_IRQ_ENABLE 才会真正触发。"
+ },
+ {
+  "id": "yk35-7",
+  "cat": "综合代码",
+  "type": "single",
+  "q": "综合题（感应水龙头）代码：创建 5 秒单次软件定时器时传入的超时节拍数 rt_timer_create(\"water\", timeout_cb, RT_NULL, ___, flags);，空格处应填：",
+  "options": [
+   "RT_TICK_PER_SECOND * 5（或 5000）",
+   "RT_TICK_PER_SECOND / 5",
+   "RT_TICK_PER_SECOND * 50",
+   "RT_TICK_PER_SECOND"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：口诀「5 秒节拍」，默认 1000 Tick/s 时 5 秒即 RT_TICK_PER_SECOND * 5 = 5000。"
+ },
+ {
+  "id": "yk35-8",
+  "cat": "综合代码",
+  "type": "single",
+  "q": "综合题（感应水龙头）代码：定时器标志 RT_TIMER_FLAG_SOFT_TIMER | RT_TIMER_FLAG_ONE_SHOT 中，表明使用软件定时器的标志是：",
+  "options": [
+   "RT_TIMER_FLAG_SOFT_TIMER",
+   "RT_TIMER_FLAG_HARD_TIMER",
+   "RT_TIMER_FLAG_PERIODIC",
+   "RT_TIMER_FLAG_ONE_SHOT"
+  ],
+  "answer": 0,
+  "explain": "记忆钩子：口诀「软定时器标志」，SOFT 与 HARD 相对，ONE_SHOT 只表示单次而非软件定时器。"
+ },
+ {
+  "id": "tg1",
+  "cat": "提纲",
+  "type": "single",
+  "q": "支持哪些单片机？",
+  "options": [
+   "仅支持 ARM Cortex-M",
+   "支持 ARM Cortex-M/A/R、RISC-V、MIPS、Xtensa、ARC、x86 等架构，具体芯片看 BSP",
+   "仅支持 ARM Cortex-A 和 x86",
+   "支持 ARM Cortex-M、8051、AVR，不支持 RISC-V"
+  ],
+  "answer": 1,
+  "explain": "RT-Thread 支持多种主流架构，具体芯片支持情况需查看 BSP。"
+ },
+ {
+  "id": "tg2",
+  "cat": "提纲",
+  "type": "single",
+  "q": "相对 Linux 的优势与不足？",
+  "options": [
+   "优势是生态与应用软件更丰富，不足是体积大、启动慢",
+   "优势是体积小、启动快、硬实时、功耗低、可裁剪；标准版/Nano 版无 MMU 进程隔离，生态与应用软件较少",
+   "优势是标准版自带 MMU 进程隔离，不足是不能裁剪",
+   "优势是适合复杂通用计算，不足是功耗低、启动快"
+  ],
+  "answer": 1,
+  "explain": "RT-Thread 适合资源受限的 MCU，但标准版和 Nano 版没有 MMU 进程隔离。"
+ },
+ {
+  "id": "tg3",
+  "cat": "提纲",
+  "type": "single",
+  "q": "开源协议？",
+  "options": [
+   "GPL-2.0，应用源码必须公开",
+   "MIT License，必须公开所有修改",
+   "Apache License 2.0，可免费商用、可闭源，只需保留版权声明",
+   "BSD-3-Clause，禁止商业使用"
+  ],
+  "answer": 2,
+  "explain": "Apache License 2.0 允许免费商用和闭源，但需保留版权声明。"
+ },
+ {
+  "id": "tg4",
+  "cat": "提纲",
+  "type": "single",
+  "q": "架构三层？",
+  "options": [
+   "驱动层、应用层、硬件层",
+   "内核层、组件与服务层、软件包层",
+   "BSP 层、Shell 层、编译层",
+   "内存层、网络层、文件层"
+  ],
+  "answer": 1,
+  "explain": "RT-Thread 架构分为内核层、组件与服务层、软件包层。（样卷选项里第三层写作“IoT框架层”，看到选它。）"
+ },
+ {
+  "id": "tg5",
+  "cat": "提纲",
+  "type": "single",
+  "q": "内核主要功能？",
+  "options": [
+   "多线程调度、时钟管理、线程间同步与通信（IPC）、内存管理、定时器、中断管理、内核对象管理",
+   "仅提供文件系统、网络协议栈和图形界面",
+   "仅负责 BSP 驱动和芯片烧录",
+   "只提供线程调度与应用程序加载，不管理内存或中断"
+  ],
+  "answer": 0,
+  "explain": "内核功能涵盖调度、时钟、IPC、内存、定时器、中断和内核对象管理。"
+ },
+ {
+  "id": "tg6",
+  "cat": "提纲",
+  "type": "single",
+  "q": "最小资源占用？",
+  "options": [
+   "Nano 版最小内核约 3 KB ROM（Flash）、1.2 KB RAM",
+   "Nano 版最小内核约 1.2 KB ROM（Flash）、3 KB RAM",
+   "Nano 版最小内核约 32 KB ROM（Flash）、12 KB RAM",
+   "Nano 版最小内核约 3 KB ROM（Flash）、12 KB RAM"
+  ],
+  "answer": 0,
+  "explain": "记住 Nano 版最小内核的官方数字是约 3 KB ROM 和 1.2 KB RAM。"
+ },
+ {
+  "id": "tg7",
+  "cat": "提纲",
+  "type": "single",
+  "q": "启动流程？",
+  "options": [
+   "板级初始化 → 系统定时器初始化 → 调度器初始化 → 创建 main 线程 → 定时器线程初始化 → 空闲线程初始化 → 启动调度器",
+   "调度器初始化 → 板级初始化 → 创建 main 线程 → 启动调度器 → 定时器线程初始化 → 空闲线程初始化",
+   "板级初始化 → 创建 main 线程 → 启动调度器 → 系统定时器初始化 → 空闲线程初始化",
+   "系统定时器初始化 → 空闲线程初始化 → 板级初始化 → 调度器初始化 → 创建 main 线程"
+  ],
+  "answer": 0,
+  "explain": "启动时依次完成板级、系统定时器和调度器初始化，再创建线程并启动调度器。样卷填空只考其中五步相对顺序。"
+ },
+ {
+  "id": "tg8",
+  "cat": "提纲",
+  "type": "single",
+  "q": "编译后 3 个程序段？",
+  "options": [
+   ".text 存已初始化变量，.data 存未初始化变量，.bss 存程序指令",
+   ".text 存程序指令，.data 存已初始化全局/静态变量，.bss 存未初始化全局/静态变量",
+   ".text 存未初始化变量，.data 存程序指令，.bss 存只读常量",
+   ".text、.data、.bss 都存放程序指令"
+  ],
+  "answer": 1,
+  "explain": ".text 是代码段，.data 是已初始化数据段，.bss 是未初始化数据段。"
+ },
+ {
+  "id": "tg9",
+  "cat": "提纲",
+  "type": "single",
+  "q": "静态 vs 动态内核对象？",
+  "options": [
+   "静态对象由内核从堆分配，使用 xxx_create；动态对象由用户提供内存，使用 xxx_init",
+   "静态对象由用户预先提供控制块和内存，使用 xxx_init；动态对象由内核从堆分配，使用 xxx_create",
+   "静态和动态对象都必须从堆分配，销毁时都使用 xxx_delete",
+   "静态对象占用堆且用 xxx_delete；动态对象不占堆且用 xxx_detach"
+  ],
+  "answer": 1,
+  "explain": "静态对象由用户提供内存并用 xxx_init 初始化，动态对象由堆分配并用 xxx_create 创建。"
+ },
+ {
+  "id": "tg10",
+  "cat": "提纲",
+  "type": "single",
+  "q": "有哪些内核对象？",
+  "options": [
+   "线程、信号量、互斥量、事件、邮箱、消息队列、定时器、内存池、设备等",
+   "线程、进程、套接字、文件描述符、虚拟内存区等",
+   "信号量、互斥量、事件、邮箱、消息队列，但不包括定时器和内存池",
+   "只有线程、定时器和设备"
+  ],
+  "answer": 0,
+  "explain": "RT-Thread 内核对象包括线程、同步通信对象、定时器、内存池和设备等。"
+ },
+ {
+  "id": "tg11",
+  "cat": "提纲",
+  "type": "single",
+  "q": "对象管理系统核心？",
+  "options": [
+   "`rt_object_container`，每类对象通过对应链表统一管理",
+   "`rt_thread_scheduler`，所有对象通过线程优先级队列管理",
+   "`rt_timer_container`，所有对象都挂到定时器链表上",
+   "`rt_object_heap`，所有对象都通过堆块统一管理"
+  ],
+  "answer": 0,
+  "explain": "`rt_object_container` 为每类对象维护链表，以统一管理对象信息。"
+ },
+ {
+  "id": "tg12",
+  "cat": "提纲",
+  "type": "single",
+  "q": "调度策略？",
+  "options": [
+   "基于优先级的协作式调度，同优先级线程固定优先级顺序运行",
+   "基于优先级的全抢占式调度，同优先级线程时间片轮转",
+   "只按时间片调度，不考虑线程优先级",
+   "基于优先级的全抢占式调度，同优先级线程不进行轮转"
+  ],
+  "answer": 1,
+  "explain": "RT-Thread 采用基于优先级的全抢占式调度，同优先级线程按时间片轮转。"
+ },
+ {
+  "id": "tg13",
+  "cat": "提纲",
+  "type": "single",
+  "q": "时间片？",
+  "options": [
+   "线程等待资源的最长时长，以毫秒计",
+   "同优先级线程轮流运行的时长配额，以 Tick 计，用于防止同级线程独占 CPU",
+   "高优先级线程抢占低优先级线程的次数上限",
+   "系统定时器回调的执行时长，以微秒计"
+  ],
+  "answer": 1,
+  "explain": "时间片是同优先级线程的 Tick 时长配额，用完后让出 CPU 以保证公平轮转。"
+ },
+ {
+  "id": "tg14",
+  "cat": "提纲",
+  "type": "single",
+  "q": "最大优先级数、最高优先级？",
+  "options": [
+   "最大 255 个（1~255），255 为最高",
+   "最大 256 个（0~255），0 为最高，最低优先级留给空闲线程",
+   "最大 256 个（0~255），255 为最高，0 留给空闲线程",
+   "最大 128 个（0~127），0 为最低"
+  ],
+  "answer": 1,
+  "explain": "默认最多 256 个优先级，编号 0 为最高，最低优先级留给空闲线程。"
+ },
+ {
+  "id": "tg15",
+  "cat": "提纲",
+  "type": "single",
+  "q": "TCB？",
+  "options": [
+   "`struct rt_thread`，管理线程的数据结构，保存名称、状态、优先级、栈指针、入口函数、时间片、等待事件等",
+   "`struct rt_timer`，管理线程的数据结构，保存定时器回调和超时 Tick",
+   "`struct rt_object`，只保存线程名称和优先级",
+   "`struct rt_thread`，只保存线程栈地址，不保存状态或入口函数"
+  ],
+  "answer": 0,
+  "explain": "TCB 即 `struct rt_thread`，保存线程运行和管理所需的多项信息。"
+ },
+ {
+  "id": "tg16",
+  "cat": "提纲",
+  "type": "single",
+  "q": "线程重要属性？",
+  "options": [
+   "入口函数与参数、栈地址与大小、优先级、时间片、状态、名称",
+   "入口函数与参数、堆地址与大小、CPU 型号、时钟源、设备号",
+   "栈地址与大小、定时器周期、消息队列长度、文件系统类型",
+   "名称、设备驱动、网络地址、优先级、MMU 页表"
+  ],
+  "answer": 0,
+  "explain": "线程的重要属性包括入口、栈、优先级、时间片、状态和名称。"
+ },
+ {
+  "id": "tg17",
+  "cat": "提纲",
+  "type": "single",
+  "q": "线程状态与切换？",
+  "options": [
+   "五种状态为初始 `RT_THREAD_INIT`、就绪 `RT_THREAD_READY`、运行 `RT_THREAD_RUNNING`、挂起 `RT_THREAD_SUSPEND`、关闭 `RT_THREAD_CLOSE`",
+   "五种状态为初始 `RT_THREAD_INIT`、就绪 `RT_THREAD_READY`、运行 `RT_THREAD_RUNNING`、挂起 `RT_THREAD_CLOSE`、关闭 `RT_THREAD_SUSPEND`",
+   "五种状态为创建 `RT_THREAD_CREATE`、就绪 `RT_THREAD_READY`、运行 `RT_THREAD_RUNNING`、阻塞 `RT_THREAD_BLOCK`、关闭 `RT_THREAD_CLOSE`",
+   "线程创建后直接进入运行 `RT_THREAD_RUNNING`，延时后进入关闭 `RT_THREAD_CLOSE`"
+  ],
+  "answer": 0,
+  "explain": "记忆五种状态宏及其对应关系，尤其不要混淆挂起 `RT_THREAD_SUSPEND` 与关闭 `RT_THREAD_CLOSE`。"
+ },
+ {
+  "id": "tg18",
+  "cat": "提纲",
+  "type": "single",
+  "q": "线程 API？",
+  "options": [
+   "创建 `rt_thread_create`、初始化 `rt_thread_init`、启动 `rt_thread_startup`、删除 `rt_thread_delete`、脱离 `rt_thread_detach`",
+   "创建 `rt_thread_init`、初始化 `rt_thread_create`、启动 `rt_thread_delete`、删除 `rt_thread_startup`、脱离 `rt_thread_resume`",
+   "创建 `rt_thread_create`、启动 `rt_thread_resume`、删除 `rt_thread_detach`、脱离 `rt_thread_delete`",
+   "创建 `rt_thread_new`、初始化 `rt_thread_setup`、启动 `rt_thread_run`、删除 `rt_thread_remove`"
+  ],
+  "answer": 0,
+  "explain": "`rt_thread_create` 对应创建、`rt_thread_init` 对应初始化，启动和删除也各有对应 API。"
+ },
+ {
+  "id": "tg19",
+  "cat": "提纲",
+  "type": "single",
+  "q": "QEMU 线程例程应掌握怎样的 C 程序结构？",
+  "options": [
+   "创建线程后立即删除线程，再在主函数中延时打印",
+   "创建线程、启动线程，并在线程中延时后打印",
+   "初始化软件定时器后直接启动调度器，不创建线程",
+   "创建线程后挂起线程，再通过 `rt_thread_delete` 恢复运行"
+  ],
+  "answer": 1,
+  "explain": "QEMU 线程例程的核心模板是创建线程、启动线程，再通过延时进行打印。"
+ },
+ {
+  "id": "tg20",
+  "cat": "提纲",
+  "type": "single",
+  "q": "最小时间单位？",
+  "options": [
+   "时钟节拍 Tick，默认 `RT_TICK_PER_SECOND = 1000`，即 1 ms",
+   "系统时钟周期，默认 `RT_TICK_PER_SECOND = 100`，即 1 ms",
+   "时钟节拍 Tick，默认 `RT_TICK_PER_SECOND = 1000`，即 10 ms",
+   "系统毫秒计数，默认 `RT_TICK_PER_SECOND = 10000`，即 1 ms"
+  ],
+  "answer": 0,
+  "explain": "默认每秒 1000 个 Tick，因此每个时钟节拍为 1 ms。"
+ },
+ {
+  "id": "tg21",
+  "cat": "提纲",
+  "type": "single",
+  "q": "节拍间隔在哪设置？",
+  "options": [
+   "在 `rtconfig.h` 里改宏 `RT_TICK_PER_SECOND`",
+   "在 `rtconfig.h` 里改宏 `RT_TICK_GET`",
+   "在 `rtthread.h` 里改宏 `RT_TIMER_FLAG_PERIODIC`",
+   "在 BSP 配置中改宏 `RT_THREAD_PRIORITY_MAX`"
+  ],
+  "answer": 0,
+  "explain": "节拍频率通过 `rtconfig.h` 中的 `RT_TICK_PER_SECOND` 设置。"
+ },
+ {
+  "id": "tg22",
+  "cat": "提纲",
+  "type": "single",
+  "q": "如何获取节拍值？",
+  "options": [
+   "`rt_tick_set()`",
+   "`rt_tick_get()`",
+   "`rt_timer_start()`",
+   "`rt_thread_mdelay()`"
+  ],
+  "answer": 1,
+  "explain": "`rt_tick_get()` 获取系统启动以来累计的 Tick 总数。"
+ },
+ {
+  "id": "tg23",
+  "cat": "提纲",
+  "type": "single",
+  "q": "两类定时器？",
+  "options": [
+   "硬件定时器由系统 Tick 中断触发检查，回调在中断上下文执行；软件定时器回调在定时器线程上下文执行",
+   "硬件定时器回调在定时器线程执行；软件定时器回调在中断上下文执行",
+   "硬件定时器是芯片独立外设定时器；软件定时器由系统 Tick 中断直接执行回调",
+   "两类定时器的回调都在主线程上下文执行"
+  ],
+  "answer": 0,
+  "explain": "硬件定时器回调运行于中断上下文，软件定时器回调运行于定时器线程上下文。"
+ },
+ {
+  "id": "tg24",
+  "cat": "提纲",
+  "type": "single",
+  "q": "创建使用定时器？",
+  "options": [
+   "`rt_timer_create(名称, 回调, 参数, 超时Tick, 标志)` 创建，`rt_timer_start()` 启动；`rt_timer_stop()` 停止，`rt_timer_delete()` 删除",
+   "`rt_timer_init(名称, 回调, 参数, 超时Tick, 标志)` 创建，`rt_timer_delete()` 启动；`rt_timer_start()` 删除",
+   "`rt_timer_create(名称, 回调, 参数, 超时Tick, 标志)` 创建，`rt_timer_stop()` 启动；`rt_timer_start()` 停止",
+   "`rt_timer_start(名称, 回调, 参数, 超时Tick, 标志)` 创建，`rt_timer_create()` 启动；`rt_timer_detach()` 停止"
+  ],
+  "answer": 0,
+  "explain": "动态定时器由 `rt_timer_create()` 创建，再用 `rt_timer_start()` 启动。"
+ },
+ {
+  "id": "tg25",
+  "cat": "提纲",
+  "type": "single",
+  "q": "硬/软定时器优缺点？",
+  "options": [
+   "硬件定时器响应快、精度高，但回调在中断里不能阻塞；软件定时器回调可调用多数 API，但精度受线程调度影响",
+   "硬件定时器回调可阻塞且能调用所有 API；软件定时器精度不受调度影响",
+   "硬件定时器精度低但能调用多数 API；软件定时器响应更快且在中断里执行",
+   "硬件和软件定时器回调都在中断里执行，因此都不能调用 API"
+  ],
+  "answer": 0,
+  "explain": "硬件定时器更快但受中断上下文限制，软件定时器更安全但可能因调度而延迟。"
+ },
+ {
+  "id": "tg26",
+  "cat": "提纲",
+  "type": "single",
+  "q": "按键扫描、定时亮灯例程的模板要点是什么？",
+  "options": [
+   "在定时器周期回调里扫描按键或用 `rt_pin_write` 翻转 LED 引脚电平，或在线程中用 `rt_thread_mdelay` 延时翻转",
+   "在硬件中断回调里调用 `rt_thread_mdelay`，再用 `rt_timer_delete` 翻转 LED",
+   "只在 `rt_timer_create` 中扫描按键，创建定时器后不需要启动",
+   "在空闲线程中调用 `rt_pin_write`，由 `rt_thread_suspend` 控制定时亮灯"
+  ],
+  "answer": 0,
+  "explain": "例程可用周期定时器回调扫描按键和翻转 LED，也可在线程中延时后翻转。"
+ },
+ {
+  "id": "tg27",
+  "cat": "提纲",
+  "type": "single",
+  "q": "扩展（洗衣机/电磁炉定时）应采用什么做法？",
+  "options": [
+   "使用单次软件定时器链，每个阶段超时回调启动下一阶段；到时执行关断，期间可用 `rt_timer_stop` 取消",
+   "使用周期硬件定时器链，在中断回调中阻塞等待下一阶段",
+   "用一个永久运行的线程轮询所有阶段，不设置定时器也不允许取消",
+   "使用单次硬件定时器，但每个阶段都重新启动调度器来切换流程"
+  ],
+  "answer": 0,
+  "explain": "阶段式任务用单次软件定时器链衔接各阶段，到时回调执行动作，且可用 `rt_timer_stop` 取消。"
+ },
+ {
+  "id": "tg28",
+  "cat": "提纲",
+  "type": "single",
+  "q": "RT-Thread 任务间同步的方法包括哪些？临界资源是指什么？",
+  "options": [
+   "关中断、调度器上锁、信号量、互斥量、事件集；同一时刻只允许一个线程访问的共享资源",
+   "关闭外设、禁止抢占、消息队列、邮箱、管道；每个线程私有的栈空间",
+   "关中断、软定时器、信号量、互斥量、事件集；所有线程均可并发读写的只读资源",
+   "调度器上锁、看门狗、信号量、互斥量、邮箱；仅指硬件外设寄存器"
+  ],
+  "answer": 0,
+  "explain": "记五件套（关中断/调度器上锁/信号量/互斥量/事件集），别把邮箱、消息队列等通信方式混进同步方法。"
+ },
+ {
+  "id": "tg29",
+  "cat": "提纲",
+  "type": "single",
+  "q": "关于信号量的 take/release 行为，下列说法正确的是？",
+  "options": [
+   "take 时值大于 0 才减一并成功，值为 0 时不减、按超时返回 -RT_ETIMEOUT 或挂起等待；release 加一并唤醒等待者",
+   "take 时值减一后若为负则回滚为 0 并立即返回成功；release 只加值不唤醒任何人",
+   "take 无论值是否为 0 都直接减一；release 需连续调用两次才唤醒等待者",
+   "take 时值为 0 也减一变成 -1 并挂起；release 减一并唤醒优先级最低的等待者"
+  ],
+  "answer": 0,
+  "explain": "计数值即“可用资源数”，为 0 时不能减成负数，这是与某些系统语义易混的关键点。"
+ },
+ {
+  "id": "tg30",
+  "cat": "提纲",
+  "type": "single",
+  "q": "RT-Thread 信号量的最大值是多少？",
+  "options": [
+   "65535",
+   "255",
+   "1024",
+   "65536"
+  ],
+  "answer": 0,
+  "explain": "是 65535（2^16-1），别选成刚好等于 65536 这个边界陷阱。"
+ },
+ {
+  "id": "tg31",
+  "cat": "提纲",
+  "type": "single",
+  "q": "rt_sem_create(name, value, flag) 的三个参数含义及 flag 可选值是？",
+  "options": [
+   "名称、初始值、等待方式标志（RT_IPC_FLAG_FIFO 先进先出 / RT_IPC_FLAG_PRIO 按优先级）",
+   "名称、最大值、超时时间（RT_WAITING_FOREVER / 0）",
+   "控制块指针、初始值、等待方式标志",
+   "名称、初始值、是否允许中断使用标志（RT_IPC_FLAG_IRQ）"
+  ],
+  "answer": 0,
+  "explain": "create 不带控制块指针，那是 rt_sem_init 多出来的参数；flag 只管 FIFO/PRIO 排队方式。"
+ },
+ {
+  "id": "tg32",
+  "cat": "提纲",
+  "type": "single",
+  "q": "二值信号量与初值为 0 的信号量，主要区别是？",
+  "options": [
+   "二值初值 1、当锁用保护临界资源；0 初值信号量初值 0、用于同步通知，等对方 release 后才继续",
+   "二值初值 0、用于同步通知；0 初值信号量初值 1、当锁用",
+   "两者初值都是 1，只有二值信号量可以在中断中使用",
+   "二值只能被 release 一次，0 初值信号量不能被 take"
+  ],
+  "answer": 0,
+  "explain": "RT-Thread 只有一种计数信号量，用途完全靠初始值区分：1 是锁，0 是等事件。"
+ },
+ {
+  "id": "tg33",
+  "cat": "提纲",
+  "type": "single",
+  "q": "关于互斥锁（mutex），下列说法正确的是？",
+  "options": [
+   "带所有者的锁，谁加锁谁解锁，支持优先级继承，只能线程用、不能在中断里获取，同一线程可递归加锁",
+   "无所有者，任何线程都可释放，不支持优先级继承，可在中断中获取",
+   "带所有者，但不支持递归加锁，且创建时必须使用 RT_IPC_FLAG_FIFO",
+   "与二值信号量完全等价，只是名字不同，同样会发生优先级翻转"
+  ],
+  "answer": 0,
+  "explain": "三个关键词一起记：所有者、优先级继承、不可在 ISR 中获取；递归加锁需释放次数对应。"
+ },
+ {
+  "id": "tg34",
+  "cat": "提纲",
+  "type": "single",
+  "q": "已经有二值信号量了，为什么还需要互斥锁？",
+  "options": [
+   "二值信号量无所有者、无优先级继承，会发生优先级翻转；互斥锁靠优先级继承避免翻转且防误释放",
+   "互斥锁的执行速度比二值信号量快得多，可以替代所有同步原语",
+   "二值信号量不能在多个线程间使用，互斥锁可以",
+   "互斥锁不需要创建和销毁，因此不会浪费内存"
+  ],
+  "answer": 0,
+  "explain": "互斥锁存在的唯一核心理由就是优先级继承 + 所有权检查，不是性能差异。"
+ },
+ {
+  "id": "tg35",
+  "cat": "提纲",
+  "type": "single",
+  "q": "使用互斥锁保护临界区的正确调用顺序是？",
+  "options": [
+   "rt_mutex_create/init → rt_mutex_take → 进入临界区 → rt_mutex_release",
+   "rt_mutex_create/init → rt_mutex_release → 进入临界区 → rt_mutex_take",
+   "rt_mutex_take → rt_mutex_create/init → 进入临界区 → rt_mutex_release",
+   "进入临界区 → rt_mutex_take → rt_mutex_release → rt_mutex_create"
+  ],
+  "answer": 0,
+  "explain": "先创建再拿锁、出临界区才释放；take/release 顺序颠倒等于没保护。"
+ },
+ {
+  "id": "tg36",
+  "cat": "提纲",
+  "type": "single",
+  "q": "关于事件集，下列说法正确的是？",
+  "options": [
+   "32 位事件标志集合，一线程可等多个事件的逻辑与（全到）或逻辑或（任一到），适合一对多、多对多同步；常用 RT_EVENT_FLAG_AND/OR 再加 RT_EVENT_FLAG_CLEAR",
+   "16 位事件标志集合，只能等待单个事件到来，不适合多对多同步",
+   "32 位事件标志集合，但等待者必须自己轮询，rt_event_recv 不会使线程挂起",
+   "64 位事件标志集合，RT_EVENT_FLAG_CLEAR 用于阻止事件被置位"
+  ],
+  "answer": 0,
+  "explain": "记住 32 位 + AND/OR + CLEAR；CLEAR 是收完清标志防重复触发，不是禁止置位。"
+ },
+ {
+  "id": "tg37",
+  "cat": "提纲",
+  "type": "single",
+  "q": "邮箱（mailbox）的主要特点是？",
+  "options": [
+   "每封邮件固定 4 字节，传指针或小数据，开销低、效率高，可在中断里发送，等待方式 FIFO/PRIO",
+   "每封邮件长度可变，最大 16 KB，不能在中断中发送",
+   "每封邮件固定 8 字节，只能传整数，不能传指针",
+   "邮件按 LIFO 顺序取出，开销高，仅用于线程间大数据传输"
+  ],
+  "answer": 0,
+  "explain": "邮箱=定长 4 字节轻量通道，可变长数据要用消息队列；别把 4 和 8、FIFO 和 LIFO 记混。"
+ },
+ {
+  "id": "tg38",
+  "cat": "提纲",
+  "type": "single",
+  "q": "rt_mb_create(name, size, flag) 中的 size 表示什么？rt_mb_init 比它多了哪些参数？",
+  "options": [
+   "size 是邮箱容量（邮件个数）；rt_mb_init 多了用户提供的控制块指针和邮件池 msgpool",
+   "size 是单封邮件的字节数；rt_mb_init 多了堆起始地址",
+   "size 是等待超时毫秒数；rt_mb_init 少了 flag 参数",
+   "size 是邮件总字节数；rt_mb_init 参数完全相同"
+  ],
+  "answer": 0,
+  "explain": "邮箱的 size 是“几封”而不是“几字节”，因为每封固定 4 字节。"
+ },
+ {
+  "id": "tg39",
+  "cat": "提纲",
+  "type": "single",
+  "q": "RT-Thread 邮箱中一封邮件的大小是多少字节？",
+  "options": [
+   "4 字节",
+   "8 字节",
+   "2 字节",
+   "16 字节"
+  ],
+  "answer": 0,
+  "explain": "固定 4 字节，正好放一个指针。"
+ },
+ {
+  "id": "tg40",
+  "cat": "提纲",
+  "type": "single",
+  "q": "关于消息队列，下列说法正确的是？",
+  "options": [
+   "传不定长数据（上限为创建时 msg_size），数据拷贝进队列，遵循 FIFO，有紧急消息接口 rt_mq_urgent 插队到队头",
+   "传定长 4 字节数据，数据以指针引用不拷贝，遵循 LIFO",
+   "传不定长数据但无长度上限，遵循按优先级取出的 PRIO 规则",
+   "只能单向发送，不提供紧急消息接口"
+  ],
+  "answer": 0,
+  "explain": "消息队列三要点：拷贝、有 msg_size 上限、FIFO；rt_mq_urgent 是唯一插队入口。"
+ },
+ {
+  "id": "tg41",
+  "cat": "提纲",
+  "type": "single",
+  "q": "RT-Thread 的信号（Signal）机制在实际项目中很少使用，主要原因是？",
+  "options": [
+   "异步信号不排队、易丢失、难调试，且与线程模型契合差，实际用信号量/邮箱/消息队列更可控",
+   "信号功能太弱，只能传给主线程使用",
+   "信号需要额外占用一片堆内存，成本过高",
+   "信号已在内核中被删除，调用会编译失败"
+  ],
+  "answer": 0,
+  "explain": "“不排队、易丢失、难调试”三连，是典型的机制存在但不推荐案例。"
+ },
+ {
+  "id": "nc1",
+  "cat": "内存",
+  "type": "single",
+  "q": "关于静态内存池的特点，下列说法错误的是？",
+  "options": [
+   "频繁分配释放容易产生大量外部碎片",
+   "预分配一段连续内存切成等大的块",
+   "分配时间为 O(1)、无碎片",
+   "分配不到时可设置超时等待而挂起线程"
+  ],
+  "answer": 0,
+  "explain": "本题选错误项：固定块设计恰恰不会产生外部碎片，碎片是动态堆的问题。"
+ },
+ {
+  "id": "nc2",
+  "cat": "内存",
+  "type": "single",
+  "q": "初始化一个由用户自行提供内存的静态内存池，应使用哪个接口？",
+  "options": [
+   "rt_mp_init()",
+   "rt_mp_create()",
+   "rt_system_heap_init()",
+   "rt_mp_alloc()"
+  ],
+  "answer": 0,
+  "explain": "init/detach 配静态（用户给控制块），create/delete 配动态（内核分配）。"
+ },
+ {
+  "id": "nc3",
+  "cat": "内存",
+  "type": "single",
+  "q": "调用 rt_mp_alloc() 时无空闲块且等待时间非零，内核会怎么做？",
+  "options": [
+   "当前线程挂起，加入内存池等待队列",
+   "立即返回 RT_NULL",
+   "返回错误码 -RT_ENOMEM 并删除该内存池",
+   "自动改为向动态堆申请一块新内存"
+  ],
+  "answer": 0,
+  "explain": "可超时等待是内存池的重要特性；只有等待时间为 0 时才立刻返回 RT_NULL。"
+ },
+ {
+  "id": "nc4",
+  "cat": "内存",
+  "type": "single",
+  "q": "需要管理较大内存（堆超过2MB）、且频繁分配固定大小对象时，应选用哪种算法？",
+  "options": [
+   "SLAB 内存管理算法",
+   "小内存算法",
+   "静态内存池的等大块切分",
+   "页分配器的任意大小分配"
+  ],
+  "answer": 0,
+  "explain": "小内存算法适合 <2MB 堆；大内存+固定大小对象才是 SLAB 的场景。"
+ },
+ {
+  "id": "nc5",
+  "cat": "内存",
+  "type": "single",
+  "q": "rt_calloc(count, size) 的作用是？",
+  "options": [
+   "分配 count 个 size 字节的连续内存块并清零",
+   "只分配 size 字节内存不清零",
+   "分配 count 个 size 字节的离散内存块并逐个初始化",
+   "释放 count 个 size 字节的内存块"
+  ],
+  "answer": 0,
+  "explain": "calloc = 总量 count×size 且清零，malloc 才不清零。"
+ },
+ {
+  "id": "nc6",
+  "cat": "内存",
+  "type": "single",
+  "q": "使用动态堆之前必须先调用的初始化函数是？",
+  "options": [
+   "rt_system_heap_init()",
+   "rt_mp_init()",
+   "rt_memheap_init()",
+   "rt_malloc_init()"
+  ],
+  "answer": 0,
+  "explain": "参数为 begin 与 end，划定堆的起止地址；rt_malloc_init 是不存在的假接口名。"
+ },
+ {
+  "id": "nc7",
+  "cat": "内存",
+  "type": "judge",
+  "q": "在中断服务程序（ISR）中可以安全调用 rt_malloc() 以及带超时等待的 rt_mp_alloc()。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 1,
+  "explain": "中断里不能阻塞等待，且 rt_malloc 内部加锁、耗时不确定，两者都不应在 ISR 调用。"
+ },
+ {
+  "id": "nc8",
+  "cat": "内存",
+  "type": "judge",
+  "q": "小内存算法在释放内存时会自动合并相邻的空闲块。",
+  "options": [
+   "正确",
+   "错误"
+  ],
+  "answer": 0,
+  "explain": "合并相邻空闲块正是小内存算法抑制碎片的手段，此说法成立。"
+ },
+ {
+  "id": "nc9",
+  "cat": "内存",
+  "type": "single",
+  "q": "用于排查内存泄漏与统计内存峰值的钩子接口是？",
+  "options": [
+   "rt_malloc_sethook() 与 rt_free_sethook()",
+   "rt_hook_install() 与 rt_unhook_remove()",
+   "rt_mem_stat_start() 与 rt_mem_stat_stop()",
+   "rt_system_heap_init() 与 rt_system_heap_deinit()"
+  ],
+  "answer": 0,
+  "explain": "命名规律是“对象 + sethook”，malloc/free 各一个，配对安装才能同时跟踪申请与释放。"
+ },
+ {
+  "id": "nc10",
+  "cat": "内存",
+  "type": "single",
+  "q": "内存池与动态堆相比，下列描述正确的是？",
+  "options": [
+   "内存池固定块、分配时间恒定、无碎片、利用率受限；动态堆可分配任意大小较灵活、耗时不定、易产生碎片",
+   "内存池灵活可变长、易产生碎片；动态堆固定块、分配时间恒定、无碎片",
+   "两者行为完全一致，只是接口名不同",
+   "内存池分配时间不恒定且有内部碎片；动态堆分配时间恒定且无碎片"
+  ],
+  "answer": 0,
+  "explain": "一句话对照：池=确定性与浪费并存，堆=灵活与碎片并存。"
+ },
+ {
+  "id": "tg42",
+  "cat": "提纲",
+  "type": "single",
+  "q": "开发 RT-Thread 项目可用的 IDE 包括？",
+  "options": [
+   "RT-Thread Studio（官方）、Keil MDK、IAR、VS Code、Eclipse 等",
+   "仅 RT-Thread Studio，其他 IDE 均不支持",
+   "仅 Keil MDK 与 IAR，官方不提供自己的 IDE",
+   "Arduino IDE、STM32CubeIDE、PlatformIO 是唯一支持组合"
+  ],
+  "answer": 0,
+  "explain": "官方是 Studio，但 Keil/IAR/VS Code/Eclipse 都能做，选项里出现“仅/唯一”通常是坑。"
+ },
+ {
+  "id": "tg43",
+  "cat": "提纲",
+  "type": "single",
+  "q": "用 RT-Thread Studio（RTTS）创建项目的正确步骤顺序是？",
+  "options": [
+   "新建 RT-Thread 项目 → 选芯片/BSP 与 SDK → 填工程名与路径 → 完成生成 → 在 RT-Thread Settings 配置组件 → 编译下载",
+   "新建 RT-Thread 项目 → 填工程名与路径 → 编译下载 → 最后才选芯片/BSP",
+   "选芯片/BSP 与 SDK → 直接在 RT-Thread Settings 写代码 → 编译下载",
+   "编译下载 → 新建 RT-Thread 项目 → 配置组件 → 填工程名"
+  ],
+  "answer": 0,
+  "explain": "菜单名称以所用课程版本为准，但顺序主线是“建项目→选BSP→命名路径→生成→Settings 配组件→编译”。"
+ },
+ {
+  "id": "tg44",
+  "cat": "提纲",
+  "type": "single",
+  "q": "在 RT-Thread Studio 中添加或删除设备驱动，推荐做法是？",
+  "options": [
+   "在 RT-Thread Settings 中勾选/取消对应设备驱动组件，保存后重新生成工程；或在 BSP 驱动目录增删驱动文件并加入工程",
+   "必须手工修改 rtconfig.h 中的宏定义，Studio 不提供图形化配置",
+   "只能删除整个 BSP 后重新创建工程",
+   "通过 rt_device_register() 在运行时动态卸载驱动即可完成添加删除"
+  ],
+  "answer": 0,
+  "explain": "设备开关走 Settings 组件配置并重新生成，不是改代码注册。"
+ },
+ {
+  "id": "tg45",
+  "cat": "提纲",
+  "type": "single",
+  "q": "使用 Pin 设备框架点亮 LED 并配置引脚中断，正确的接口组合是？",
+  "options": [
+   "rt_pin_mode(pin, PIN_MODE_OUTPUT) 设输出，rt_pin_write(pin, PIN_HIGH/PIN_LOW) 点灯，rt_pin_read(pin) 读输入；中断用 rt_pin_attach_irq 绑定 + rt_pin_irq_enable 使能",
+   "rt_gpio_write() 设方向，rt_gpio_read() 点灯，中断只需 rt_pin_attach_irq 一步即可生效",
+   "rt_pin_write() 即可设置输出模式，中断只需 rt_pin_irq_enable 绑定回调",
+   "rt_pin_mode(pin, PIN_MODE_INPUT) 设输出，rt_pin_attach_irq() 负责点灯"
+  ],
+  "answer": 0,
+  "explain": "attach_irq 只管绑定，必须再 irq_enable 才真正生效，这两步常被漏掉。"
+ },
+ {
+  "id": "tg46",
+  "cat": "提纲",
+  "type": "single",
+  "q": "在 RT-Thread Studio 中如何设置下载器？",
+  "options": [
+   "在 Debug Configurations 里选择下载器类型（如 ST-Link / J-Link / CMSIS-DAP），并设置接口（SWD/JTAG）与复位方式",
+   "在 rtconfig.h 中定义 DOWNLOAD_TOOL 宏",
+   "在 RT-Thread Settings 的软件包页搜索下载器包并安装",
+   "只能通过命令行 scons --download 指定，Studio 无图形入口"
+  ],
+  "answer": 0,
+  "explain": "下载器属于调试配置范畴，不在软件包也不在 rtconfig.h。"
+ },
+ {
+  "id": "tg47",
+  "cat": "提纲",
+  "type": "single",
+  "q": "想用 QEMU 仿真运行 RT-Thread 工程，需要做什么？",
+  "options": [
+   "选择带 QEMU 支持的 BSP（如 qemu-vexpress-a9），把运行/调试配置为 QEMU，编译后以仿真方式运行，可在控制台看输出",
+   "任意 BSP 都能直接选 QEMU 运行，无需更换板级支持包",
+   "必须先把代码烧录到开发板，QEMU 只做远程调试界面",
+   "只能在 Linux 命令行下用 make run，Studio 不支持 QEMU"
+  ],
+  "answer": 0,
+  "explain": "前提是有支持 QEMU 的 BSP，qemu-vexpress-a9 是典型例子。"
+ },
+ {
+  "id": "tg48",
+  "cat": "提纲",
+  "type": "single",
+  "q": "在 RT-Thread Studio 中查找并安装 LVGL 这类软件包的操作是？",
+  "options": [
+   "在 RT-Thread Settings 的软件包页搜索 LVGL，勾选启用并选版本，保存生成后包源码自动下载进工程，再按包文档配置使用",
+   "必须自行从 GitHub 克隆源码并手工添加到工程，工具不提供包管理",
+   "执行 pkg --install lvgl 后无需保存生成即可直接使用",
+   "在 Debug Configurations 的下载器列表中选择 LVGL"
+  ],
+  "answer": 0,
+  "explain": "软件包入口在 Settings 的软件包页，与调试配置无关；启用后仍需按包文档配置。"
+ }
+];
+
+const KEY = 'rtt-quiz-v1';
+const blank = () => ({mastered:{}, wrong:{}, answered:0, correct:0});
+let state = blank();
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) { const p = JSON.parse(raw); if (p && p.mastered && p.wrong) state = p; }
+} catch (e) { /* storage unavailable: keep progress in memory for this visit */ }
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+function shuffle(a){
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+const MODES = [
+  {id:'all',     icon:'全', name:'刷全部题目',   desc:'样卷 + 提纲 + 内存混合，全面复习', filter:q=>true},
+  {id:'sample',  icon:'样', name:'只刷样卷原题', desc:'填空 / 单选 / 判断 / 简答 / 代码全转选择', filter:q=>q.cat.indexOf('样卷')===0 || q.cat==='综合代码'},
+  {id:'outline', icon:'纲', name:'只刷提纲 48 问', desc:'复习提纲逐问转选择', filter:q=>q.cat==='提纲'},
+  {id:'judge',   icon:'判', name:'只刷判断题',   desc:'点「正确」或「错误」，答对自动翻页', filter:q=>q.type==='judge'},
+  {id:'single',  icon:'单', name:'只刷单选题',   desc:'四个选项挑一个，点选即判卷', filter:q=>q.type==='single'},
+  {id:'wrong',   icon:'错', name:'刷错题',       desc:'只刷之前答错的题目，查漏补缺', filter:q=>!!state.wrong[q.id]},
+];
+let session = null;
+let resetArmed = false;
+const app = document.getElementById('app');
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 2600);
+}
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function home(){
+  session = null;
+  resetArmed = false;
+  const mastered = Object.keys(state.mastered).length;
+  const wrong = Object.keys(state.wrong).length;
+  const acc = state.answered ? Math.round(state.correct / state.answered * 100) : 0;
+  app.innerHTML =
+  '<section class="hero">' +
+    '<p class="kicker">RT-THREAD · 期末复习</p>' +
+    '<h1>嵌入式系统刷题</h1>' +
+    '<p>纯选择题，不用打字。题目和选项随机乱序，点选即判卷：答对自动下一题，答错显示正确答案和解析，错题自动收进错题本。</p>' +
+    '<div class="facts"><span>共 ' + QUESTIONS.length + ' 题</span><span>单选 88 · 判断 12</span><span>每题带解析</span></div>' +
+  '</section>' +
+  '<div class="stats">' +
+    '<div class="stat"><b>' + mastered + '</b><span>已掌握</span></div>' +
+    '<div class="stat"><b>' + wrong + '</b><span>错题待刷</span></div>' +
+    '<div class="stat"><b>' + acc + '%</b><span>累计正确率</span></div>' +
+  '</div>' +
+  '<div class="modes">' +
+  MODES.map(function(m){
+    const total = QUESTIONS.filter(m.filter).length;
+    const left = QUESTIONS.filter(q=>m.filter(q) && !state.mastered[q.id]).length;
+    const n = m.id === 'wrong'
+      ? total + ' 题<small>待清零</small>'
+      : left + ' / ' + total + '<small>未掌握 / 全部</small>';
+    return '<button type="button" class="mode' + (m.id==='wrong' ? ' wrong-mode' : '') + '" data-mode="' + m.id + '">' +
+      '<span class="ic" aria-hidden="true">' + m.icon + '</span>' +
+      '<span><h3>' + m.name + '</h3><p>' + m.desc + '</p></span>' +
+      '<span class="n">' + n + '</span></button>';
+  }).join('') +
+  '</div>' +
+  '<button type="button" class="reset" id="resetBtn">重新刷题（清空进度和错题）</button>' +
+  '<p class="hint">已掌握的题在各模式里不再出现；进度保存在这台设备的浏览器里，换设备从头开始。</p>';
+  app.querySelectorAll('[data-mode]').forEach(function(btn){
+    btn.addEventListener('click', ()=>start(btn.getAttribute('data-mode')));
+  });
+  document.getElementById('resetBtn').addEventListener('click', resetAll);
+  window.scrollTo(0,0);
+}
+
+function resetAll(){
+  const btn = document.getElementById('resetBtn');
+  if (!resetArmed){
+    resetArmed = true;
+    btn.classList.add('armed');
+    btn.textContent = '确定清空全部进度和错题？再点一次确认';
+    setTimeout(function(){
+      if (resetArmed && document.getElementById('resetBtn') === btn){
+        resetArmed = false; btn.classList.remove('armed');
+        btn.textContent = '重新刷题（清空进度和错题）';
+      }
+    }, 4000);
+    return;
+  }
+  state = blank(); save(); home();
+  toast('进度已清空，重新开始');
+}
+
+function start(modeId){
+  const mode = MODES.find(m=>m.id===modeId);
+  let pool = QUESTIONS.filter(mode.filter);
+  if (modeId !== 'wrong') pool = pool.filter(q=>!state.mastered[q.id]);
+  if (!pool.length){
+    toast(modeId === 'wrong' ? '暂无错题，先去刷一轮吧' : '这个模式的题已全部掌握，点「重新刷题」可再来一轮');
+    return;
+  }
+  session = {mode:mode, queue:shuffle(pool), idx:0, results:{}, opts:{}};
+  render();
+}
+
+function curOpts(q){
+  if (!session.opts[q.id]){
+    const idx = q.options.map((_,i)=>i);
+    session.opts[q.id] = q.type === 'judge' ? idx : shuffle(idx);
+  }
+  return session.opts[q.id];
+}
+
+function render(){
+  const q = session.queue[session.idx];
+  const res = session.results[q.id];
+  const order = curOpts(q);
+  const letters = ['A','B','C','D'];
+  const doneCount = Object.keys(session.results).length;
+  app.innerHTML =
+  '<div class="topbar">' +
+    '<button type="button" class="back" id="backBtn">← 首页</button>' +
+    '<div class="progress" aria-hidden="true"><i style="width:' + (doneCount / session.queue.length * 100) + '%"></i></div>' +
+    '<span class="ptext">' + (session.idx + 1) + ' / ' + session.queue.length + '</span>' +
+  '</div>' +
+  '<p class="mode-name"><b>' + esc(session.mode.name) + '</b> · 本轮已答 ' + doneCount + ' 题</p>' +
+  '<section class="qcard" id="qcard">' +
+    '<div class="tags"><span class="tag">' + esc(q.cat) + '</span>' +
+    '<span class="tag type">' + (q.type === 'judge' ? '判断题' : '单选题') + '</span></div>' +
+    '<p class="qtext">' + esc(q.q) + '</p>' +
+    order.map(function(oi, pos){
+      let cls = '', mark = '';
+      if (res){
+        if (oi === q.answer){ cls = 'correct'; mark = '✓'; }
+        else if (oi === res.chosen){ cls = 'wrong'; mark = '✗'; }
+      }
+      return '<button type="button" class="opt ' + cls + '"' + (res ? ' disabled' : '') +
+        ' data-opt="' + oi + '" aria-label="选项 ' + letters[pos] + '">' +
+        '<span class="letter">' + letters[pos] + '</span><span>' + esc(q.options[oi]) + '</span>' +
+        (mark ? '<span class="mark" aria-hidden="true">' + mark + '</span>' : '') + '</button>';
+    }).join('') +
+    '<div class="explain' + (res ? ' show' : '') + '" aria-live="polite">' +
+      (res ? '<b>' + (res.ok ? '答对了 ✓' : '答错了 ✗') + ' 解析：</b>' + esc(q.explain) : '') +
+    '</div>' +
+  '</section>' +
+  '<div class="nav">' +
+    '<button type="button" id="prevBtn"' + (session.idx === 0 ? ' disabled' : '') + '>上一题</button>' +
+    '<button type="button" class="next" id="nextBtn">' + (session.idx === session.queue.length - 1 ? '完成' : '下一题') + '</button>' +
+  '</div>' +
+  '<p class="hint">答完当前题才能往后 · 左右滑动或按 ← → 也可切换 · 键盘 A–D 选答案</p>';
+  document.getElementById('backBtn').addEventListener('click', home);
+  document.getElementById('prevBtn').addEventListener('click', ()=>move(-1));
+  document.getElementById('nextBtn').addEventListener('click', ()=>move(1));
+  app.querySelectorAll('[data-opt]').forEach(function(btn){
+    btn.addEventListener('click', ()=>choose(Number(btn.getAttribute('data-opt'))));
+  });
+  window.scrollTo(0,0);
+}
+
+function choose(oi){
+  if (!session) return;
+  const q = session.queue[session.idx];
+  if (session.results[q.id]) return;
+  const ok = oi === q.answer;
+  session.results[q.id] = {chosen:oi, ok:ok};
+  state.answered++;
+  if (ok){ state.correct++; state.mastered[q.id] = 1; delete state.wrong[q.id]; }
+  else { state.wrong[q.id] = 1; delete state.mastered[q.id]; }
+  save();
+  render();
+  if (ok){
+    const at = session.idx;
+    setTimeout(function(){
+      if (session && session.idx === at && session.queue[at] === q) move(1);
+    }, 750);
+  }
+}
+
+function move(d){
+  if (!session) return;
+  const q = session.queue[session.idx];
+  if (d > 0 && !session.results[q.id]){
+    toast('先答完当前题再往后');
+    const card = document.getElementById('qcard');
+    if (card){ card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+    return;
+  }
+  const n = session.idx + d;
+  if (n < 0) return;
+  if (n >= session.queue.length){ finish(); return; }
+  session.idx = n;
+  render();
+}
+
+function finish(){
+  const rs = Object.values(session.results);
+  const ok = rs.filter(r=>r.ok).length;
+  const pct = rs.length ? Math.round(ok / rs.length * 100) : 0;
+  const wrongQs = session.queue.filter(q=>session.results[q.id] && !session.results[q.id].ok);
+  const verdict = pct === 100 ? '全对，这一轮拿下了' : pct >= 80 ? '不错，错题清掉就稳了' : pct >= 60 ? '及格线附近，错题再刷一遍' : '先把下面错题的解析看完，再刷错题';
+  app.innerHTML =
+  '<section class="done">' +
+    '<div class="score"><p class="pct">' + pct + '%</p>' +
+    '<h2>本轮 ' + ok + ' / ' + rs.length + ' 题答对</h2>' +
+    '<p class="sub">' + verdict + (wrongQs.length ? ' · 错题已收进错题本' : '') + '</p></div>' +
+    wrongQs.map(function(q){
+      return '<div class="wrongitem"><span class="cat">✗ ' + esc(q.cat) + '</span> ' + esc(q.q) +
+        '<br><span class="ans">正确答案：' + esc(q.options[q.answer]) + '</span>' +
+        '<br><span class="why">' + esc(q.explain) + '</span></div>';
+    }).join('') +
+  '</section>' +
+  '<div class="nav">' +
+    '<button type="button" id="homeBtn">回首页</button>' +
+    (wrongQs.length ? '<button type="button" class="next" id="wrongBtn">刷错题（' + wrongQs.length + '）</button>' : '') +
+  '</div>';
+  document.getElementById('homeBtn').addEventListener('click', home);
+  const wb = document.getElementById('wrongBtn');
+  if (wb) wb.addEventListener('click', ()=>start('wrong'));
+  session = null;
+  window.scrollTo(0,0);
+}
+
+/* swipe + keyboard */
+let touchX = null, touchY = null;
+document.addEventListener('touchstart', function(e){
+  touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if (!session || touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  const dy = e.changedTouches[0].clientY - touchY;
+  touchX = touchY = null;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  move(dx < 0 ? 1 : -1);
+}, {passive:true});
+document.addEventListener('keydown', function(e){
+  if (!session) return;
+  if (e.key === 'ArrowRight'){ move(1); return; }
+  if (e.key === 'ArrowLeft'){ move(-1); return; }
+  const pos = 'abcd'.indexOf(e.key.toLowerCase());
+  if (pos >= 0){
+    const q = session.queue[session.idx];
+    const order = curOpts(q);
+    if (pos < order.length) choose(order[pos]);
+  }
+});
+
+home();
+</script>
+</body>
+</html>
